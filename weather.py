@@ -3,13 +3,14 @@ import tkinter as tk
 from tkintermapview import TkinterMapView
 from config import TOKEN
 
+
 class Weather:
     def __init__(self):
         self.api_key = TOKEN
         self.window = tk.Tk()
         self.window.title('Weather')
         self.window.geometry('1024x768+448+156')
-
+        print('создание окна')
         # Фрейм ввода
         self.top_frame = tk.Frame(self.window, height=100)
         self.top_frame.pack(fill="x", padx=10, pady=5)
@@ -33,7 +34,6 @@ class Weather:
         self.map.add_left_click_map_command(self.search_click)
         self.info = None
 
-
     def search_city(self):
         city = self.address_entry.get()
         print(city)
@@ -46,7 +46,6 @@ class Weather:
         url = (f'https://api.openweathermap.org/data/2.5/weather?lat={self.lat}&lon={self.lon}&appid={self.api_key}'
                f'&units=metric&lang=ru')
         self.search(url)
-
 
     def search(self, url):
         try:
@@ -65,8 +64,6 @@ class Weather:
             self.weather_info_label.configure(text=f'{self.info["name"]}: {self.info["temp"]} ℃, {self.info["desc"]}')
         except:
             self.weather_info_label.configure(text='Не удалось получить информацию')
-
-
 
     def run(self):
         self.window.mainloop()
